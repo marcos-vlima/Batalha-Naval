@@ -104,7 +104,6 @@ if %acertos% equ %navios% (
 if %tiros% equ 0 (
     set "resultado=[31mVoce perdeu.[0m"
 )
-echo.
 exit /b
 
 :: ===========================================
@@ -124,12 +123,16 @@ if %sorteados% lss %navios% goto SortearNavio
 exit /b
 
 :: ===========================================
-:: Mostrar os navios que sobraram
-:RevelarNavios
+:: Revelar todas as casas
+:RevelarCasas
 
 for /l %%i in (0,1,24) do (
-    if defined navio%%i (
-        if "!casa%%i!"==" " set "casa%%i=[32mN[0m"
+    if "!casa%%i!"==" " (
+        if defined navio%%i (
+            set "casa%%i=[32mN[0m"
+        ) else (
+            set "casa%%i=[36mO[0m"
+        )
     )
 )
 exit /b
@@ -137,11 +140,12 @@ exit /b
 :: ===========================================
 :: Fim de jogo
 :FimDeJogo
-call :RevelarNavios
+call :RevelarCasas
 call :DesenharTabuleiro
 
 echo   Fim de jogo.
 echo   %resultado%
+echo.
 pause
 exit /b
 
